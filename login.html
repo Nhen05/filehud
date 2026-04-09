@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập - Admin Panel</title>
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- SweetAlert2 CDN -->
+     <link rel="icon" href="./assets/images/favicon.jpeg" type="image/x-icon">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+        .card {
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        .btn-success {
+            background-color: #10b981;
+            border: none;
+        }
+        .btn-success:hover {
+            background-color: #059669;
+        }
+    </style>
+</head>
+<body class="d-flex align-items-center min-vh-100">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-4 col-md-6 col-11">
+                <div class="card">
+                    <div class="card-header bg-success text-white text-center py-4">
+                        <h3 class="mb-0 fw-bold">🔐 Admin Panel</h3>
+                        <p class="mb-0 mt-2 opacity-75">Đăng nhập để quản lý Files</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="loginForm">
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">Tên đăng nhập</label>
+                                <input type="text" id="username" class="form-control form-control-lg" placeholder="admin" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">Mật khẩu</label>
+                                <input type="password" id="password" class="form-control form-control-lg" placeholder="••••••••" required>
+                            </div>
+                            <button type="submit" class="btn btn-success btn-lg w-100 py-3 fw-semibold">
+                                Đăng nhập
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // login.html - JS inline
+        document.addEventListener('DOMContentLoaded', function () {
+            // Kiểm tra đã login chưa
+            if (localStorage.getItem('loggedIn') === 'true') {
+                window.location.href = 'admin.html';
+                return;
+            }
+
+            const form = document.getElementById('loginForm');
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                const username = document.getElementById('username').value.trim();
+                const password = document.getElementById('password').value.trim();
+
+                // Dữ liệu cứng theo yêu cầu
+                if (username === 'nhendeveloper' && password === 'Nhen2005@') {
+                    localStorage.setItem('loggedIn', 'true');
+                    window.location.href = 'admin.html';
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Đăng nhập thất bại',
+                        text: 'Tên đăng nhập hoặc mật khẩu không đúng!',
+                        confirmButtonColor: '#10b981'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

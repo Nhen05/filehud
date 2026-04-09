@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>FileHub – Tải Xuống Miễn Phí: Tools, Templates, Documents, Software</title>
+<meta name="description" content="FileHub cung cấp hàng trăm file miễn phí chất lượng cao: Excel công cụ, template Word/PowerPoint, tài liệu pháp lý và phần mềm. Tải ngay, không cần đăng ký."/>
+<link rel="stylesheet" href="style.css"/>
+<link rel="icon" href="./assets/images/favicon.jpeg" type="image/x-icon">
+<style>
+  .hero {
+    background: linear-gradient(135deg, #1a1814 0%, #2a2520 100%);
+    padding: 4rem 0 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(42,92,255,0.12) 0%, transparent 70%);
+    top: -200px; right: -100px;
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(42,92,255,0.15);
+    border: 1px solid rgba(42,92,255,0.3);
+    border-radius: 99px;
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #7ca3ff;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 400;
+    color: #f8f7f4;
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    max-width: 700px;
+  }
+  .hero h1 em { font-style: italic; color: #7ca3ff; }
+  .hero-sub {
+    font-size: 1rem;
+    color: rgba(248,247,244,0.55);
+    max-width: 500px;
+    margin-bottom: 2rem;
+    line-height: 1.65;
+    font-weight: 300;
+  }
+  .hero-search {
+    max-width: 580px;
+    display: flex;
+    gap: 0;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  }
+  .hero-search input {
+    flex: 1;
+    border: none;
+    padding: 0.9rem 1.25rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    outline: none;
+  }
+  .hero-search button {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 0.9rem 1.5rem;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s;
+  }
+  .hero-search button:hover { background: #1a4cee; }
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+  .hero-stat { }
+  .hero-stat-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.6rem;
+    color: #f8f7f4;
+    letter-spacing: -0.03em;
+  }
+  .hero-stat-label { font-size: 0.78rem; color: rgba(248,247,244,0.45); }
+
+  /* CAT CARDS */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin: 2.5rem 0;
+  }
+  .cat-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 1.25rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .cat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+  .cat-card-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
+  .cat-card-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+    color: var(--text);
+  }
+  .cat-card-desc { font-size: 0.8rem; color: var(--muted); }
+  .cat-card-count {
+    margin-top: 1rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .cat-card-tools { border-top: 3px solid var(--cat-tools); }
+  .cat-card-templates { border-top: 3px solid var(--cat-templates); }
+  .cat-card-documents { border-top: 3px solid var(--cat-documents); }
+  .cat-card-software { border-top: 3px solid var(--cat-software); }
+
+  /* SECTION */
+  .section { padding: 2rem 0 3rem; }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+  }
+  .section-head h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+  }
+
+  @media (max-width: 900px) {
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+    .hero { padding: 2.5rem 0 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="nav-logo">File<span>Hub</span></a>
+    <ul class="nav-links">
+      <li><a href="category.html?type=tools" id="nav-tools">⚙️ <span>Tools</span></a></li>
+      <li><a href="category.html?type=templates" id="nav-templates">📄 <span>Templates</span></a></li>
+      <li><a href="category.html?type=documents" id="nav-documents">📋 <span>Documents</span></a></li>
+      <li><a href="category.html?type=software" id="nav-software">💾 <span>Software</span></a></li>
+    </ul>
+    <div class="nav-search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="navSearchInput" placeholder="Tìm file..." onkeyup="handleNavSearch(event)"/>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">✦ Miễn phí 100%</div>
+    <h1>Tải file <em>chất lượng</em><br>không cần đăng ký.</h1>
+    <p class="hero-sub">Hàng trăm công cụ, template, tài liệu và phần mềm được kiểm duyệt kỹ. Tải về ngay, sử dụng được liền.</p>
+    <div class="hero-search">
+      <input type="text" id="heroSearch" placeholder="Tìm tên file, danh mục..." onkeyup="handleHeroSearch(event)"/>
+      <button onclick="doSearch()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Tìm kiếm
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num" id="totalFiles">—</div>
+        <div class="hero-stat-label">Files miễn phí</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" id="totalDownloads">—</div>
+        <div class="hero-stat-label">Lượt tải</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">4</div>
+        <div class="hero-stat-label">Danh mục</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- CATEGORY CARDS -->
+  <div class="cat-grid" id="catGrid"></div>
+
+  <!-- AD TOP -->
+  <div class="ad-slot ad-slot-728">
+    <div class="ad-slot-label">Advertisement</div>
+    <p>Google AdSense – 728×90 Leaderboard</p>
+    <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script> -->
+  </div>
+
+  <!-- ALL FILES -->
+  <div class="section">
+    <div class="section-head">
+      <h2>Tất cả file</h2>
+      <div style="display:flex;gap:0.5rem;align-items:center;">
+        <span id="resultCount" style="font-size:0.82rem;color:var(--muted);"></span>
+      </div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filter-row" id="filterRow"></div>
+
+    <!-- GRID -->
+    <div class="grid-3" id="filesGrid"></div>
+
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 13h6m-3-3v6m-9 1V7a2 2 0 0 1 2-2h6l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <p>Không tìm thấy file phù hợp.</p>
+    </div>
+  </div>
+
+  <!-- AD BOTTOM -->
+  <div class="ad-slot ad-slot-728">
+    <div class="ad-slot-label">Advertisement</div>
+    <p>Google AdSense – 728×90 Leaderboard</p>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">FileHub</div>
+      <p style="margin-top:4px;">© 2026 Nhen Developer. Mọi tài nguyên miễn phí.</p>
+    </div>
+    <div class="footer-links">
+      <a href="about.html">Về chúng tôi</a>
+      <a href="contact.html">Liên hệ</a>
+      <a href="dmca.html">DMCA</a>
+      <a href="privacy-policy.html">Chính sách bảo mật</a>
+      <a href="terms-of-service.html">Điều khoản sử dụng</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="data.js"></script>
+
+<script>
+    const CAT_ICONS = { 
+        tools: '⚙️', 
+        templates: '📄', 
+        documents: '📋', 
+        software: '💾' 
+    };
+
+    function getStars(r) {
+        let s = '';
+        for (let i = 1; i <= 5; i++) {
+            s += (i <= Math.round(r)) ? '★' : '☆';
+        }
+        return s;
+    }
+
+    function formatDownloads(n) {
+        return n >= 1000 ? (n / 1000).toFixed(1) + 'K' : n;
+    }
+
+    // ====================== CÁC HÀM RENDER ======================
+    function renderCatGrid() {
+        const g = document.getElementById('catGrid');
+        if (!g) return;
+        g.innerHTML = '';
+
+        Object.entries(CATEGORIES).forEach(([key, cat]) => {
+            const count = FILES_DATA.filter(f => f.category === key).length;
+            g.innerHTML += `
+                <a href="category.html?type=${key}" class="cat-card cat-card-${key}">
+                    <div class="cat-card-icon">${cat.icon}</div>
+                    <div class="cat-card-name">${cat.label}</div>
+                    <div class="cat-card-desc">${cat.desc}</div>
+                    <div class="cat-card-count">${count} files</div>
+                </a>`;
+        });
+    }
+
+    function renderFilters(active = 'all') {
+        const row = document.getElementById('filterRow');
+        if (!row) return;
+
+        let html = `<span class="filter-chip ${active === 'all' ? 'active' : ''}" onclick="applyFilter('all')">Tất cả</span>`;
+        
+        Object.entries(CATEGORIES).forEach(([key, cat]) => {
+            html += `<span class="filter-chip ${active === key ? 'active' : ''}" onclick="applyFilter('${key}')">${cat.icon} ${cat.label}</span>`;
+        });
+        row.innerHTML = html;
+    }
+
+    function renderGrid(files) {
+        const g = document.getElementById('filesGrid');
+        const empty = document.getElementById('emptyState');
+        const countEl = document.getElementById('resultCount');
+
+        if (countEl) countEl.textContent = files.length + ' files';
+
+        if (!files.length) {
+            if (g) g.innerHTML = '';
+            if (empty) empty.style.display = 'block';
+            return;
+        }
+
+        if (empty) empty.style.display = 'none';
+
+        if (!g) return;
+
+        g.innerHTML = files.map(f => `
+            <div class="file-card" onclick="window.location='file.html?id=${f.id}'">
+                <div class="file-card-top">
+                    <div style="flex:1;">
+                        <div style="margin-bottom:6px;">
+                            <span class="badge badge-${f.category}">${CAT_ICONS[f.category]} ${CATEGORIES[f.category] ? CATEGORIES[f.category].label : f.category}</span>
+                        </div>
+                        <div class="file-card-name">
+                            <a href="file.html?id=${f.id}">${f.name}</a>
+                        </div>
+                    </div>
+                    <div class="file-icon file-icon-${f.category}">${CAT_ICONS[f.category]}</div>
+                </div>
+                <p class="file-card-desc">${f.description}</p>
+                <div class="file-card-meta">
+                    <span class="meta-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7,10 12,15 17,10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        ${formatDownloads(f.downloads)} lượt
+                    </span>
+                    <span class="meta-item" style="color:#f59e0b;">${getStars(f.rating)} <span style="color:var(--muted);">${f.rating}</span></span>
+                    <span class="meta-item">${f.size} · ${f.format}</span>
+                </div>
+                <div class="file-card-footer">
+                    <span class="meta-item" style="font-size:0.78rem;color:var(--muted);">v${f.version}</span>
+                    <a href="file.html?id=${f.id}" class="btn btn-primary" onclick="event.stopPropagation()">
+                        Tải xuống
+                    </a>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // ====================== FILTER & SEARCH ======================
+    let currentFilter = 'all';
+    let currentSearch = '';
+
+    function applyFilter(cat) {
+        currentFilter = cat;
+        renderFilters(cat);
+        doFilter();
+    }
+
+    function doFilter() {
+        let list = FILES_DATA;
+
+        if (currentFilter !== 'all') {
+            list = list.filter(f => f.category === currentFilter);
+        }
+
+        if (currentSearch) {
+            const term = currentSearch.toLowerCase();
+            list = list.filter(f => 
+                f.name.toLowerCase().includes(term) ||
+                (f.description && f.description.toLowerCase().includes(term)) ||
+                (f.tags && f.tags.some(t => t.toLowerCase().includes(term)))
+            );
+        }
+
+        renderGrid(list);
+    }
+
+    function handleHeroSearch(e) {
+        currentSearch = e.target.value.trim();
+        doFilter();
+        const navSearch = document.getElementById('navSearchInput');
+        if (navSearch) navSearch.value = e.target.value;
+    }
+
+    function handleNavSearch(e) {
+        currentSearch = e.target.value.trim();
+        doFilter();
+        const heroSearch = document.getElementById('heroSearch');
+        if (heroSearch) heroSearch.value = e.target.value;
+    }
+
+    function initStats() {
+        const totalFilesEl = document.getElementById('totalFiles');
+        const totalDownloadsEl = document.getElementById('totalDownloads');
+
+        if (totalFilesEl) totalFilesEl.textContent = FILES_DATA.length + '+';
+
+        if (totalDownloadsEl) {
+            const total = FILES_DATA.reduce((sum, f) => sum + (f.downloads || 0), 0);
+            totalDownloadsEl.textContent = (total / 1000).toFixed(1) + 'K+';
+        }
+    }
+
+    // ====================== KHỞI CHẠY (QUAN TRỌNG) ======================
+    async function initIndexPage() {
+        console.log("🚀 Khởi tạo trang chủ...");
+
+        await getFilesData();        // ← Lấy dữ liệu từ Supabase trước
+
+        console.log(`✅ Đã load ${FILES_DATA.length} files`);
+
+        // Render tất cả
+        renderCatGrid();
+        renderFilters();
+        renderGrid(FILES_DATA);
+        initStats();
+
+        console.log("✅ Trang chủ đã render hoàn tất!");
+    }
+
+    // Chạy khi trang load
+    window.onload = initIndexPage;
+</script>
+</body>
+</html>

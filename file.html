@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title id="pageTitle">Chi tiết file – FileHub</title>
+<meta name="description" id="pageDesc" content=""/>
+<link rel="icon" href="./assets/images/favicon.jpeg" type="image/x-icon">
+<link rel="stylesheet" href="style.css"/>
+<style>
+  .detail-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 2.5rem;
+    align-items: start;
+    padding: 2rem 0 4rem;
+  }
+
+  /* MAIN CONTENT */
+  .detail-main {}
+
+  .file-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    margin-bottom: 1.75rem;
+    flex-wrap: wrap;
+  }
+
+  .file-big-icon {
+    width: 72px; height: 72px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.25rem;
+    flex-shrink: 0;
+  }
+
+  .file-big-icon-tools { background: var(--cat-tools-bg); }
+  .file-big-icon-templates { background: var(--cat-templates-bg); }
+  .file-big-icon-documents { background: var(--cat-documents-bg); }
+  .file-big-icon-software { background: var(--cat-software-bg); }
+
+  .file-header-info { flex: 1; min-width: 0; }
+
+  .file-detail-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.85rem;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 1.25;
+    margin: 0.4rem 0 0.6rem;
+    color: var(--text);
+  }
+
+  .file-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+  }
+
+  .meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    background: var(--bg3);
+    border-radius: 99px;
+    font-size: 0.78rem;
+    color: var(--text2);
+    font-weight: 500;
+  }
+
+  /* DOWNLOAD CARD */
+  .download-card {
+    background: linear-gradient(135deg, var(--accent) 0%, #1a4cee 100%);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    margin: 2rem 0;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .download-card::before {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    top: -80px; right: -60px;
+  }
+
+  .download-card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .download-card-info {
+    font-size: 0.85rem;
+    opacity: 0.75;
+    margin-bottom: 1.5rem;
+    line-height: 1.55;
+  }
+
+  .download-card .btn-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    color: var(--accent);
+    padding: 0.85rem 2rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  }
+
+  .download-card .btn-download:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+
+  .download-card .btn-download svg { flex-shrink: 0; }
+
+  .download-note {
+    font-size: 0.76rem;
+    opacity: 0.6;
+    margin-top: 0.75rem;
+  }
+
+  /* FILE DESCRIPTION CONTENT */
+  .file-description {
+    font-size: 0.92rem;
+    line-height: 1.8;
+    color: var(--text2);
+  }
+
+  .file-description h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--text);
+    letter-spacing: -0.03em;
+    margin: 1.75rem 0 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .file-description p { margin-bottom: 1rem; }
+
+  .file-description ul {
+    padding-left: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .file-description ul li {
+    margin-bottom: 0.4rem;
+    padding-left: 0.25rem;
+  }
+
+  /* TAGS */
+  .tags-row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+
+  .tag {
+    padding: 4px 12px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    font-size: 0.78rem;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .tag:hover { background: var(--accent-light); color: var(--accent); border-color: rgba(42,92,255,0.2); }
+
+  /* SIDEBAR */
+  .detail-sidebar { position: sticky; top: 76px; }
+
+  .info-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow);
+  }
+
+  .info-card-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+
+  .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .info-row-label { color: var(--muted); }
+  .info-row-value { font-weight: 600; color: var(--text); }
+
+  .rating-big {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0.5rem;
+  }
+
+  .rating-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 2.5rem;
+    color: var(--text);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .rating-stars-big { font-size: 1.1rem; color: #f59e0b; letter-spacing: -1px; }
+
+  /* RELATED FILES */
+  .related-section { margin-top: 3rem; }
+
+  .related-section h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.25rem;
+  }
+
+  .related-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    transition: all 0.18s;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .related-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-md);
+    transform: translateX(4px);
+  }
+
+  .related-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .related-info { flex: 1; min-width: 0; }
+  .related-name { font-size: 0.88rem; font-weight: 600; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .related-meta { font-size: 0.76rem; color: var(--muted); }
+
+  .related-dl {
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 900px) {
+    .detail-layout { grid-template-columns: 1fr; }
+    .detail-sidebar { position: static; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="nav-logo">File<span>Hub</span></a>
+    <ul class="nav-links">
+      <li><a href="category.html?type=tools" id="nav-tools">⚙️ <span>Tools</span></a></li>
+      <li><a href="category.html?type=templates" id="nav-templates">📄 <span>Templates</span></a></li>
+      <li><a href="category.html?type=documents" id="nav-documents">📋 <span>Documents</span></a></li>
+      <li><a href="category.html?type=software" id="nav-software">💾 <span>Software</span></a></li>
+    </ul>
+    <div class="nav-search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Tìm file..." onkeyup="if(event.key==='Enter')window.location='index.html'"/>
+    </div>
+  </div>
+</nav>
+
+<!-- AD TOP OF DETAIL PAGE -->
+<div class="container">
+  <div class="ad-slot ad-slot-728" style="margin-top:1rem;">
+    <div class="ad-slot-label">Advertisement</div>
+    <p>Google AdSense – 728×90 Leaderboard (Top of file detail page)</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb" id="breadcrumb">
+    <a href="index.html">🏠 Trang chủ</a>
+    <span class="breadcrumb-sep">›</span>
+    <a href="#" id="breadCatLink">Danh mục</a>
+    <span class="breadcrumb-sep">›</span>
+    <span id="breadName">...</span>
+  </div>
+
+  <div class="detail-layout">
+
+    <!-- MAIN -->
+    <main class="detail-main">
+
+      <!-- FILE HEADER -->
+      <div class="file-header">
+        <div class="file-big-icon" id="fileBigIcon"></div>
+        <div class="file-header-info">
+          <span class="badge" id="fileBadge"></span>
+          <h1 class="file-detail-title" id="fileTitle">Đang tải...</h1>
+          <div class="file-meta-row" id="fileMetaRow"></div>
+        </div>
+      </div>
+
+      <!-- DOWNLOAD CARD -->
+      <div class="download-card" id="downloadCard">
+        <div style="position:relative;z-index:1;">
+          <div class="download-card-title" id="dlCardTitle">Tải xuống miễn phí</div>
+          <div class="download-card-info" id="dlCardInfo">Nhấn nút bên dưới để tải về máy của bạn.</div>
+          <a href="#" class="btn-download" id="downloadBtn" onclick="handleDownload(event)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Tải xuống miễn phí
+          </a>
+          <div class="download-note">✓ Miễn phí hoàn toàn &nbsp;·&nbsp; ✓ Không cần đăng ký &nbsp;·&nbsp; ✓ Tải ngay lập tức</div>
+        </div>
+      </div>
+
+      <!-- SHORT DESCRIPTION -->
+      <p id="shortDesc" style="font-size:1rem;color:var(--text2);line-height:1.75;margin-bottom:1.5rem;"></p>
+
+      <!-- AD BETWEEN CONTENT -->
+      <div class="ad-slot ad-slot-336" style="max-width:100%;">
+        <div class="ad-slot-label">Advertisement</div>
+        <p>Google AdSense – 336×280 Large Rectangle (Between content)</p>
+      </div>
+
+      <!-- LONG DESCRIPTION (SEO) -->
+      <div class="file-description" id="longDesc"></div>
+
+      <!-- TAGS -->
+      <div class="tags-row" id="tagsRow"></div>
+
+      <!-- AD BOTTOM -->
+      <div class="ad-slot ad-slot-728" style="margin-top:2rem;">
+        <div class="ad-slot-label">Advertisement</div>
+        <p>Google AdSense – 728×90 Leaderboard (Bottom of page)</p>
+      </div>
+
+      <!-- RELATED FILES -->
+      <div class="related-section">
+        <h2>File liên quan</h2>
+        <div style="display:flex;flex-direction:column;gap:0.75rem;" id="relatedGrid"></div>
+      </div>
+
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="detail-sidebar">
+
+      <!-- FILE INFO -->
+      <div class="info-card">
+        <div class="info-card-title">Thông tin file</div>
+        <div id="infoRows"></div>
+      </div>
+
+      <!-- RATING -->
+      <div class="info-card">
+        <div class="info-card-title">Đánh giá</div>
+        <div class="rating-big">
+          <div class="rating-num" id="ratingNum">—</div>
+          <div>
+            <div class="rating-stars-big" id="ratingStars">★★★★★</div>
+            <div style="font-size:0.78rem;color:var(--muted);" id="ratingCount"></div>
+          </div>
+        </div>
+        <div style="font-size:0.82rem;color:var(--muted);padding-top:0.5rem;">Đánh giá từ người dùng đã tải file này.</div>
+      </div>
+
+      <!-- AD SIDEBAR -->
+      <div class="ad-slot ad-slot-300">
+        <div class="ad-slot-label">Advertisement</div>
+        <p>Google AdSense<br>300×250 Medium Rectangle</p>
+      </div>
+
+      <!-- QUICK DOWNLOAD -->
+      <div class="info-card" style="background:var(--accent-light);border-color:rgba(42,92,255,0.15);">
+        <div style="text-align:center;">
+          <div style="font-size:2rem;margin-bottom:0.5rem;">⬇️</div>
+          <div style="font-weight:700;margin-bottom:0.25rem;font-size:0.92rem;">Tải ngay</div>
+          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:1rem;">Miễn phí, không cần đăng ký</div>
+          <a href="#" class="btn btn-primary" style="width:100%;justify-content:center;" onclick="handleDownload(event)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Tải xuống
+          </a>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">FileHub</div>
+      <p style="margin-top:4px;">© 2026 Nhen Developer. Mọi tài nguyên miễn phí.</p>
+    </div>
+    <div class="footer-links">
+      <a href="about.html">Về chúng tôi</a>
+      <a href="contact.html">Liên hệ</a>
+      <a href="dmca.html">DMCA</a>
+      <a href="privacy-policy.html">Chính sách bảo mật</a>
+      <a href="terms-of-service.html">Điều khoản sử dụng</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="data.js"></script>
+
+<script>
+    // ====================== CÁC HÀM HỖ TRỢ ======================
+    const CAT_ICONS = { 
+        tools: '⚙️', 
+        templates: '📄', 
+        documents: '📋', 
+        software: '💾' 
+    };
+
+    function getStars(r) {
+        let s = '';
+        for (let i = 1; i <= 5; i++) {
+            s += (i <= Math.round(r)) ? '★' : '☆';
+        }
+        return s;
+    }
+
+    function formatDl(n) {
+        return n >= 1000 ? (n / 1000).toFixed(1) + 'K' : n;
+    }
+
+    function formatDate(d) {
+        const dt = new Date(d);
+        return dt.toLocaleDateString('vi-VN', { 
+            day: '2-digit', 
+            month: '2-digit', 
+            year: 'numeric' 
+        });
+    }
+
+    // ====================== HÀM RENDER CHÍNH (ĐÃ TỐI ƯU) ======================
+    async function renderPage() {
+        console.log("🔄 Bắt đầu render trang chi tiết file...");
+
+        // Lấy dữ liệu từ Supabase
+        await getFilesData();
+
+        const params = new URLSearchParams(location.search);
+        const fileId = parseInt(params.get('id'));
+
+        console.log(`📌 ID từ URL: ${fileId}`);
+
+        const file = FILES_DATA.find(f => f.id === fileId);
+
+        if (!file) {
+            console.warn(`⚠️ Không tìm thấy file với id = ${fileId}`);
+            const titleEl = document.getElementById('fileTitle');
+            if (titleEl) titleEl.innerHTML = `<strong style="color: red;">File không tồn tại hoặc ID không hợp lệ!</strong>`;
+            return;
+        }
+
+        console.log("✅ Tìm thấy file:", file.name);
+
+        // SEO meta
+        document.getElementById('pageTitle').textContent = file.name + ' – Tải Miễn Phí | FileHub';
+        if (document.getElementById('pageDesc')) {
+            document.getElementById('pageDesc').content = file.description;
+        }
+
+        // Nav active
+        const navEl = document.getElementById('nav-' + file.category);
+        if (navEl) navEl.classList.add('active');
+
+        // Breadcrumb
+        const breadCatLink = document.getElementById('breadCatLink');
+        if (breadCatLink) {
+            breadCatLink.href = 'category.html?type=' + file.category;
+            breadCatLink.textContent = CATEGORIES[file.category] ? CATEGORIES[file.category].label : file.category;
+        }
+        const breadName = document.getElementById('breadName');
+        if (breadName) breadName.textContent = file.name;
+
+        // Header Icon & Badge
+        const icon = document.getElementById('fileBigIcon');
+        if (icon) {
+            icon.textContent = CAT_ICONS[file.category] || '📁';
+            icon.className = `file-big-icon file-big-icon-${file.category}`;
+        }
+
+        const badge = document.getElementById('fileBadge');
+        if (badge) {
+            badge.textContent = (CAT_ICONS[file.category] || '') + ' ' + (CATEGORIES[file.category] ? CATEGORIES[file.category].label : '');
+            badge.className = `badge badge-${file.category}`;
+        }
+
+        // Title
+        document.getElementById('fileTitle').textContent = file.name;
+
+        // Meta Row
+        const metaRow = document.getElementById('fileMetaRow');
+        if (metaRow) {
+            metaRow.innerHTML = `
+                <span class="meta-pill">⬇️ ${formatDl(file.downloads)} lượt tải</span>
+                <span class="meta-pill" style="color:#f59e0b;">${getStars(file.rating)} ${file.rating}/5</span>
+                <span class="meta-pill">📁 ${file.format}</span>
+                <span class="meta-pill">📦 ${file.size}</span>
+                <span class="meta-pill">🔄 v${file.version}</span>
+            `;
+        }
+
+        // Download Card
+        const dlCardTitle = document.getElementById('dlCardTitle');
+        if (dlCardTitle) dlCardTitle.textContent = 'Tải ' + file.name + ' miễn phí';
+
+        const dlCardInfo = document.getElementById('dlCardInfo');
+        if (dlCardInfo) {
+            dlCardInfo.textContent = `Định dạng: ${file.format} · Dung lượng: ${file.size} · Cập nhật: ${formatDate(file.updated)}`;
+        }
+
+        const downloadBtn = document.getElementById('downloadBtn');
+        if (downloadBtn) downloadBtn.href = file.downloadUrl || '#';
+
+        // Descriptions
+        const shortDesc = document.getElementById('shortDesc');
+        if (shortDesc) shortDesc.textContent = file.description;
+
+        const longDesc = document.getElementById('longDesc');
+        if (longDesc) longDesc.innerHTML = file.longDescription || file.description || '';
+
+        // Tags
+        const tagsRow = document.getElementById('tagsRow');
+        if (tagsRow && file.tags && file.tags.length > 0) {
+            tagsRow.innerHTML = file.tags.map(t => 
+                `<span class="tag" onclick="window.location='index.html'">#${t}</span>`
+            ).join('');
+        }
+
+        // Sidebar Info
+        const infoRows = document.getElementById('infoRows');
+        if (infoRows) {
+            infoRows.innerHTML = `
+                <div class="info-row"><span class="info-row-label">Tên file</span><span class="info-row-value">${file.name}</span></div>
+                <div class="info-row"><span class="info-row-label">Định dạng</span><span class="info-row-value">${file.format}</span></div>
+                <div class="info-row"><span class="info-row-label">Kích thước</span><span class="info-row-value">${file.size}</span></div>
+                <div class="info-row"><span class="info-row-label">Phiên bản</span><span class="info-row-value">v${file.version}</span></div>
+                <div class="info-row"><span class="info-row-label">Cập nhật</span><span class="info-row-value">${formatDate(file.updated)}</span></div>
+                <div class="info-row"><span class="info-row-label">Danh mục</span><span class="info-row-value">${CATEGORIES[file.category] ? CATEGORIES[file.category].label : file.category}</span></div>
+                <div class="info-row"><span class="info-row-label">Lượt tải</span><span class="info-row-value">${formatDl(file.downloads)}</span></div>
+            `;
+        }
+
+        // Rating
+        const ratingNum = document.getElementById('ratingNum');
+        if (ratingNum) ratingNum.textContent = file.rating;
+
+        const ratingStars = document.getElementById('ratingStars');
+        if (ratingStars) ratingStars.textContent = getStars(file.rating);
+
+        const ratingCount = document.getElementById('ratingCount');
+        if (ratingCount) ratingCount.textContent = Math.floor(file.downloads * 0.3) + ' đánh giá';
+
+        // Related files
+        const related = FILES_DATA.filter(f => 
+            f.id !== file.id && 
+            (f.category === file.category || 
+             (f.tags && file.tags && f.tags.some(t => file.tags.includes(t))))
+        ).slice(0, 4);
+
+        const relatedGrid = document.getElementById('relatedGrid');
+        if (relatedGrid) {
+            relatedGrid.innerHTML = related.map(f => `
+                <a href="file.html?id=${f.id}" class="related-card">
+                    <div class="related-icon file-icon-${f.category}">${CAT_ICONS[f.category] || '📁'}</div>
+                    <div class="related-info">
+                        <div class="related-name">${f.name}</div>
+                        <div class="related-meta">${f.format} · ${f.size} · v${f.version}</div>
+                    </div>
+                    <span class="related-dl">⬇️ ${formatDl(f.downloads)}</span>
+                </a>
+            `).join('');
+        }
+
+        console.log("✅ Render trang chi tiết file hoàn tất!");
+    }
+
+    // ====================== XỬ LÝ DOWNLOAD ======================
+    function handleDownload(e) {
+        e.preventDefault();
+        const btn = document.getElementById('downloadBtn');
+        if (!btn) return;
+
+        const orig = btn.innerHTML;
+        btn.innerHTML = 'Đang tải...';
+        btn.disabled = true;
+
+        setTimeout(() => {
+            btn.innerHTML = orig;
+            btn.disabled = false;
+            // TODO: Sau này thay bằng window.location.href = file.downloadUrl;
+        }, 1800);
+    }
+
+    // ====================== KHỞI CHẠY ======================
+    window.onload = async () => {
+        console.log("🚀 Trang chi tiết file đã load");
+        await renderPage();
+    };
+</script>
+</body>
+</html>
